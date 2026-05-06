@@ -1,0 +1,636 @@
+{
+  "name": "trial",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        1344
+      ],
+      "id": "70e050b0-f6c5-4973-b8e5-d92147ae7a99",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a724cd37-4f7f-43f9-bcc2-27d0e8b3a6fd",
+              "name": "Hello world",
+              "value": "\"Hello World I'm Learning n8n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -32,
+        32
+      ],
+      "id": "ef4eced9-206a-412b-96e0-6337c167b15a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -256,
+        32
+      ],
+      "id": "40e81bd2-4f5d-47fc-a8a3-4fb68fb7abcf",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -256,
+        368
+      ],
+      "id": "6e7d6821-672b-476d-beee-895b5b2ec01f",
+      "name": "When chat message received",
+      "webhookId": "d35583a1-a84d-458f-8cbc-247a434c60eb"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -32,
+        256
+      ],
+      "id": "c88d7f06-099a-4c40-a6fc-336a9b488d75",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        48,
+        480
+      ],
+      "id": "294b0f37-df07-4d19-94ec-8580750f1171",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "WyGvq3hfpVXmZLld",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Job form",
+        "formDescription": "Fill out your previous job in the company",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Job title",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "manager"
+                  },
+                  {
+                    "option": "employee"
+                  },
+                  {
+                    "option": "awei"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Job description",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "Joining date",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Work email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Salary"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -256,
+        688
+      ],
+      "id": "b096bc1a-b571-4afc-8445-d9090ebce89e",
+      "name": "On form submission",
+      "webhookId": "6c747574-e3f6-460a-a712-b33942039cec"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b77b6d41-1789-4bbc-ba1e-87b9dbf7102a",
+              "name": "Job title",
+              "value": "={{ $json['Job title'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d1fc398e-967f-46a4-883f-4cb3b120ff33",
+              "name": "Job description",
+              "value": "={{ $json['Job description'] }}",
+              "type": "string"
+            },
+            {
+              "id": "ec00d31b-3d27-40d5-92ff-d57f18b81e85",
+              "name": "Joining date",
+              "value": "={{ $json['Joining date'] }}",
+              "type": "string"
+            },
+            {
+              "id": "3a0e0852-c4c6-496b-b0c3-1978556069ae",
+              "name": "Work email",
+              "value": "={{ $json['Work email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "dd840146-51c7-4b93-ab33-d9422181fffb",
+              "name": "Salary",
+              "value": "={{ $json.Salary }}",
+              "type": "string"
+            },
+            {
+              "id": "51c097ab-aff3-42ae-b368-2380082e91cb",
+              "name": "submittedAt",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "0f3d897e-5d22-4053-bb32-b5e0bd1fbf2e",
+              "name": "formMode",
+              "value": "={{ $json.formMode }}",
+              "type": "string"
+            },
+            {
+              "id": "eaec9073-3cc4-4eab-9ad7-837524eee48d",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -32,
+        688
+      ],
+      "id": "84a71db0-9f88-4432-ba56-501b2efe76c8",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Company",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Company budget",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "No. of employees",
+              "fieldType": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -240,
+        1008
+      ],
+      "id": "5fb2c7f1-a072-4d94-a46a-eeb4e7aef792",
+      "name": "On form submission3",
+      "webhookId": "0b8c93e9-3796-4dab-8ef4-abaa9d1887e5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3f57ea2a-5c48-4aa0-ad86-e41a6752cb0f",
+              "leftValue": "={{ $json['Company budget'] }}",
+              "rightValue": 100,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -48,
+        992
+      ],
+      "id": "0de3acb7-13ea-4f30-b540-3db1c16575b1",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['No. of employees'] }}",
+                    "rightValue": 20,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lte"
+                    },
+                    "id": "71463e01-59b5-45df-8848-5aea675e5cd8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "small"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2e325057-348c-4242-8b2d-d59e4d8421eb",
+                    "leftValue": "={{ $json['No. of employees'] }}",
+                    "rightValue": 50,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "medium"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b4723e3a-e76c-4324-8f98-0617963421d6",
+                    "leftValue": "={{ $json['No. of employees'] }}",
+                    "rightValue": 50,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "large"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Missing company size"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        176,
+        960
+      ],
+      "id": "88533f9b-b361-466d-846e-f0e00ed48e9a",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c7897ebe-0921-4f39-a2b8-078ce8f3a595",
+              "name": "Names",
+              "value": "['Hirtesh Superhero', 'Ami Paaji', 'Somil']",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -48,
+        1248
+      ],
+      "id": "9621a168-14f1-4fa9-a35c-375414a8f65c",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "50faa8e7-124a-4495-a31e-82bf184bfc72",
+              "name": "Names",
+              "value": "['Kartik Taali', 'Somil']",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -48,
+        1440
+      ],
+      "id": "067e59b3-e39d-4bba-918b-0982259012bf",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "Names",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        176,
+        1248
+      ],
+      "id": "0cc202f2-3494-4c45-90f3-945dd5981e5f",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "Names",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        176,
+        1440
+      ],
+      "id": "25544add-384e-4275-908d-d14cbf05146a",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        400,
+        1344
+      ],
+      "id": "713123f8-2c35-4941-b8c8-789178927c5b",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        624,
+        1344
+      ],
+      "id": "9ad03787-f143-40d9-aa93-586ba1275439",
+      "name": "Remove Duplicates"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission3": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1,
+    "availableInMCP": false
+  },
+  "versionId": "68df1091-2e6d-4678-bac2-7b17e9b5ea9e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ab4f5b411fcfc687df50e2f36fe68d65420b33b8cad58d21e3d8fce617d45bc1"
+  },
+  "id": "6dFZLd9IJoXLDJt4",
+  "tags": []
+}
